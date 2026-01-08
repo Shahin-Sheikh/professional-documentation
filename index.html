@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KinetiKit - Personal Portfolio - Complete Documentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #f59e0b;
+            --secondary-color: #d97706;
+            --dark-bg: #1f2937;
+            --light-bg: #f9fafb;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            padding-top: 76px;
+        }
+        
+        .navbar {
+            background: var(--dark-bg) !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #374151 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .badge-tech {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            display: inline-block;
+            font-size: 0.875rem;
+        }
+        
+        .section-divider {
+            border-top: 3px solid var(--primary-color);
+            margin: 4rem 0 3rem 0;
+            padding-top: 2rem;
+        }
+        
+        .section-title {
+            color: var(--dark-bg);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .subsection-title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .quick-links {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        code {
+            background: #f3f4f6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: #d97706;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #1f2937;
+            color: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        
+        pre code {
+            background: transparent;
+            color: #f3f4f6;
+            padding: 0;
+        }
+        
+        .alert-info {
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .alert-warning {
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .alert-success {
+            border-left: 4px solid #10b981;
+        }
+        
+        .table-custom th {
+            background: var(--dark-bg);
+            color: white;
+        }
+        
+        .footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        .toc-sticky {
+            position: sticky;
+            top: 90px;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+        
+        .toc-link {
+            color: #6b7280;
+            text-decoration: none;
+            display: block;
+            padding: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .toc-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .toc-link.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .back-to-top:hover {
+            background: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .toc-sticky {
+                position: static;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#toc-nav">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#top">
+                <i class="bi bi-file-earmark-code"></i> KinetiKit - Personal Portfolio Docs
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#installation">Installation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#customization">Customization</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#email-setup">Email Setup</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#deployment">Deployment</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#credits-support">Credits & Support</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero" id="top">
+        <div class="container text-center">
+            <h1>KinetiKit - Personal Portfolio Documentation</h1>
+            <p class="lead">Complete guide to setting up, customizing, and deploying your portfolio</p>
+            <div class="mt-3">
+                <span class="badge-tech">Next.js 15</span>
+                <span class="badge-tech">React 19</span>
+                <span class="badge-tech">TypeScript 5.7</span>
+                <span class="badge-tech">Tailwind CSS 3.4</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar TOC -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="toc-sticky" id="toc-nav">
+                    <h6 class="text-muted mb-3">Table of Contents</h6>
+                    <nav class="nav flex-column">
+                        <a class="toc-link" href="#installation">Installation Guide</a>
+                        <a class="toc-link ps-3" href="#system-requirements">System Requirements</a>
+                        <a class="toc-link ps-3" href="#installation-steps">Installation Steps</a>
+                        <a class="toc-link ps-3" href="#available-scripts">Available Scripts</a>
+                        <a class="toc-link ps-3" href="#troubleshooting">Troubleshooting</a>
+                        
+                        <a class="toc-link mt-2" href="#customization">Customization Guide</a>
+                        <a class="toc-link ps-3" href="#quick-start">Quick Start</a>
+                        <a class="toc-link ps-3" href="#content-customization">Content</a>
+                        <a class="toc-link ps-3" href="#images-guide">Images</a>
+                        <a class="toc-link ps-3" href="#color-themes">Colors</a>
+                        
+                        <a class="toc-link mt-2" href="#email-setup">Email Setup</a>
+                        <a class="toc-link ps-3" href="#email-quick-setup">Quick Setup</a>
+                        <a class="toc-link ps-3" href="#email-config">Configuration</a>
+                        
+                        <a class="toc-link mt-2" href="#deployment">Deployment Guide</a>
+                        <a class="toc-link ps-3" href="#deploy-vercel">Vercel</a>
+                        <a class="toc-link ps-3" href="#deploy-netlify">Netlify</a>
+                        <a class="toc-link ps-3" href="#deploy-cpanel">cPanel</a>
+                        
+                        <a class="toc-link mt-2" href="#credits-support">Credits & Support</a>
+                        <a class="toc-link ps-3" href="#built-with">Built With</a>
+                        <a class="toc-link ps-3" href="#support-help">Get Support</a>
+                        <a class="toc-link ps-3" href="#license-info">License</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <!-- Quick Overview -->
+                <div class="quick-links">
+                    <h4 class="mb-3"><i class="bi bi-lightning-charge-fill text-warning"></i> Quick Start</h4>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <strong>1. Install:</strong><br>
+                            <code>npm install</code>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <strong>2. Run:</strong><br>
+                            <code>npm run dev</code>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <strong>3. Edit:</strong><br>
+                            <code>src/data/content.json</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                     INSTALLATION GUIDE
+                ======================================== -->
+                <section id="installation" class="section-divider">
+                    <h2 class="section-title"><i class="bi bi-download"></i> Installation Guide</h2>
+                    
+                    <!-- System Requirements -->
+                    <h3 id="system-requirements" class="subsection-title">System Requirements</h3>
+                    <table class="table table-bordered">
+                        <thead class="table-custom">
+                            <tr>
+                                <th>Software</th>
+                                <th>Minimum Version</th>
+                                <th>Download</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Node.js</strong></td>
+                                <td>18.0 or higher</td>
+                                <td><a href="https://nodejs.org/" target="_blank">nodejs.org</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>npm</strong></td>
+                                <td>9.0 or higher</td>
+                                <td>Included with Node.js</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="alert alert-info">
+                        <strong>Check Your Versions:</strong><br>
+                        Run these commands in your terminal:<br>
+                        <code>node --version</code> (should show v18.x.x or higher)<br>
+                        <code>npm --version</code> (should show 9.x.x or higher)
+                    </div>
+
+                    <!-- Installation Steps -->
+                    <h3 id="installation-steps" class="subsection-title">Installation Steps</h3>
+                    
+                    <h4>Step 1: Extract the Template</h4>
+                    <p>Extract the downloaded ZIP file to your desired location.</p>
+
+                    <h4>Step 2: Open Terminal</h4>
+                    <p>Navigate to the project folder:</p>
+                    <pre><code># Windows (Command Prompt or PowerShell)
+cd C:\path\to\nextjs-tailwind-portfolio-saas
+
+# macOS / Linux
+cd /path/to/nextjs-tailwind-portfolio-saas
+
+# VS Code
+# File → Open Folder → Select the project folder
+# View → Terminal (or Ctrl + `)</code></pre>
+
+                    <h4>Step 3: Install Dependencies</h4>
+                    <pre><code># Using npm (recommended)
+npm install
+
+# Using Yarn
+yarn install
+
+# Using pnpm
+pnpm install</code></pre>
+                    <p class="text-muted">This will install all required packages (usually takes 1-2 minutes).</p>
+
+                    <h4>Step 4: Start Development Server</h4>
+                    <pre><code># Using npm
+npm run dev
+
+# Using Yarn
+yarn dev
+
+# Using pnpm
+pnpm dev</code></pre>
+
+                    <h4>Step 5: View Your Portfolio</h4>
+                    <p>Open your browser and visit: <code>http://localhost:3000</code></p>
+                    <div class="alert alert-success">
+                        <strong>🎉 Congratulations!</strong> Your portfolio is now running locally!
+                    </div>
+
+                    <!-- Available Scripts -->
+                    <h3 id="available-scripts" class="subsection-title">Available Scripts</h3>
+                    <table class="table table-bordered">
+                        <thead class="table-custom">
+                            <tr>
+                                <th>Command</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>npm run dev</code></td>
+                                <td>Start development server with hot reload</td>
+                            </tr>
+                            <tr>
+                                <td><code>npm run build</code></td>
+                                <td>Create production build</td>
+                            </tr>
+                            <tr>
+                                <td><code>npm run start</code></td>
+                                <td>Start production server</td>
+                            </tr>
+                            <tr>
+                                <td><code>npm run lint</code></td>
+                                <td>Run ESLint to check code quality</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Troubleshooting -->
+                    <h3 id="troubleshooting" class="subsection-title">Troubleshooting</h3>
+                    
+                    <h5>❌ "Node.js version not supported"</h5>
+                    <p><strong>Solution:</strong> Download latest Node.js from <a href="https://nodejs.org/" target="_blank">nodejs.org</a>, install the LTS version, restart terminal, and verify with <code>node --version</code></p>
+
+                    <h5>❌ "npm install" fails or hangs</h5>
+                    <p><strong>Solution:</strong> Clear cache and reinstall:</p>
+                    <pre><code>npm cache clean --force
+rm -rf node_modules
+rm package-lock.json
+npm install</code></pre>
+
+                    <h5>❌ "Port 3000 is already in use"</h5>
+                    <p><strong>Solution:</strong> Use a different port:</p>
+                    <pre><code>npm run dev -- -p 3001</code></pre>
+
+                    <h5>❌ Images not loading</h5>
+                    <p><strong>Solution:</strong> Ensure images are in <code>public/images/</code> folder and use paths starting with <code>/images/</code> (with leading slash)</p>
+                </section>
+
+                <!-- ========================================
+                     CUSTOMIZATION GUIDE
+                ======================================== -->
+                <section id="customization" class="section-divider">
+                    <h2 class="section-title"><i class="bi bi-palette"></i> Customization Guide</h2>
+                    
+                    <!-- Quick Start -->
+                    <h3 id="quick-start" class="subsection-title">Quick Start (10 Minutes)</h3>
+                    <div class="alert alert-warning">
+                        <strong>Main File:</strong> All your content is in ONE file: <code>src/data/content.json</code><br>
+                        No coding required — just edit the text and URLs!
+                    </div>
+
+                    <h4>Essential Changes</h4>
+                    <table class="table table-striped">
+                        <thead class="table-custom">
+                            <tr>
+                                <th>Step</th>
+                                <th>What to Change</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Your name and title</td>
+                                <td>1 min</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Email and social links</td>
+                                <td>2 min</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Replace resume.pdf</td>
+                                <td>1 min</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Your bio and skills</td>
+                                <td>3 min</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Your projects</td>
+                                <td>3 min</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Content Customization -->
+                    <h3 id="content-customization" class="subsection-title">Content Customization</h3>
+                    
+                    <h4>Site Configuration</h4>
+                    <p>Open <code>src/data/content.json</code> and find the <code>siteConfig</code> section:</p>
+                    <pre><code>{
+  "siteConfig": {
+    "name": "Your Full Name",
+    "title": "Your Name | Your Job Title",
+    "description": "Short SEO description (150-160 characters ideal)",
+    "url": "https://yourwebsite.com",
+    "author": {
+      "name": "Your Name",
+      "email": "you@email.com",
+      "avatar": "https://url-to-your-photo.jpg"
+    },
+    "social": {
+      "github": "https://github.com/username",
+      "linkedin": "https://linkedin.com/in/username",
+      "twitter": "https://twitter.com/username"
+    }
+  }
+}</code></pre>
+
+                    <h4>Hero Section</h4>
+                    <pre><code>"hero": {
+  "greeting": "HELLO, I'M",
+  "name": "Your Name",
+  "tagline": "Your Main Title",
+  "taglines": [
+    "Full Stack Developer",
+    "UI/UX Designer",
+    "Your Specialty"
+  ],
+  "description": "A 2-3 sentence description of what you do.",
+  "stats": [
+    { "value": "5+", "label": "Years Experience" },
+    { "value": "50+", "label": "Projects Completed" }
+  ]
+}</code></pre>
+
+                    <h4>About Section</h4>
+                    <pre><code>"about": {
+  "title": "About Me",
+  "paragraphs": [
+    "First paragraph: Your introduction",
+    "Second paragraph: Your experience",
+    "Third paragraph: Your values"
+  ],
+  "image": "/images/profile/about-photo.jpg",
+  "skills": [
+    "React", "Next.js", "TypeScript", "Tailwind CSS"
+  ],
+  "personalInfo": {
+    "firstName": "Your",
+    "lastName": "Name",
+    "email": "you@email.com",
+    "phone": "+1 (555) 123-4567"
+  }
+}</code></pre>
+
+                    <h4>Portfolio Projects</h4>
+                    <pre><code>"portfolio": {
+  "projects": [
+    {
+      "id": "1",
+      "title": "Project Name",
+      "category": "Web Development",
+      "description": "Brief description of the project",
+      "image": "/images/projects/project-1.jpg",
+      "technologies": ["React", "Next.js", "Tailwind"],
+      "liveUrl": "https://project-demo.com",
+      "githubUrl": "https://github.com/you/project"
+    }
+  ]
+}</code></pre>
+
+                    <!-- Images Guide -->
+                    <h3 id="images-guide" class="subsection-title">Images Guide</h3>
+                    
+                    <h4>Two Options for Images</h4>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Option A: External URLs</h5>
+                                    <p class="small mb-0">Use images hosted online:</p>
+                                    <code>"image": "https://example.com/photo.jpg"</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Option B: Local Files</h5>
+                                    <p class="small mb-0">Store in <code>public/images/</code>:</p>
+                                    <code>"image": "/images/profile/avatar.jpg"</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Image Requirements</h4>
+                    <table class="table table-bordered">
+                        <thead class="table-custom">
+                            <tr>
+                                <th>Image Type</th>
+                                <th>Size</th>
+                                <th>Aspect Ratio</th>
+                                <th>Max File Size</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Profile/Avatar</td>
+                                <td>600x600px</td>
+                                <td>1:1 (square)</td>
+                                <td>200KB</td>
+                            </tr>
+                            <tr>
+                                <td>Project Screenshots</td>
+                                <td>1200x800px</td>
+                                <td>3:2 (landscape)</td>
+                                <td>500KB</td>
+                            </tr>
+                            <tr>
+                                <td>Client Photos</td>
+                                <td>400x400px</td>
+                                <td>1:1 (square)</td>
+                                <td>100KB</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="alert alert-info">
+                        <strong>Optimize Your Images:</strong> Use free tools like <a href="https://tinypng.com" target="_blank">TinyPNG</a> or <a href="https://squoosh.app" target="_blank">Squoosh</a> to compress images before uploading.
+                    </div>
+
+                    <!-- Resume Setup -->
+                    <h4>Resume Setup</h4>
+                    <ol>
+                        <li>Prepare your resume in PDF format</li>
+                        <li>Rename it to exactly: <code>resume.pdf</code></li>
+                        <li>Copy it to the <code>public/</code> folder</li>
+                        <li>Done! The download button works automatically</li>
+                    </ol>
+
+                    <!-- Color Themes -->
+                    <h3 id="color-themes" class="subsection-title">Color Themes</h3>
+                    
+                    <p>Edit <code>src/app/globals.css</code> to change colors:</p>
+                    <pre><code>@layer base {
+  :root {
+    /* Light mode colors (RGB values) */
+    --color-primary: 180 83 9;     /* Amber */
+    --color-secondary: 217 119 6;   /* Orange */
+    --color-accent: 245 158 11;     /* Yellow */
+  }
+
+  .dark {
+    /* Dark mode colors */
+    --color-primary: 251 191 36;
+    --color-secondary: 245 158 11;
+    --color-accent: 217 119 6;
+  }
+}</code></pre>
+
+                    <h4>Popular Color Schemes</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6>Blue Professional</h6>
+                                    <code>--color-primary: 59 130 246;</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6>Green Nature</h6>
+                                    <code>--color-primary: 34 197 94;</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6>Purple Creative</h6>
+                                    <code>--color-primary: 168 85 247;</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6>Red Bold</h6>
+                                    <code>--color-primary: 239 68 68;</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================
+                     EMAIL SETUP GUIDE
+                ======================================== -->
+                <section id="email-setup" class="section-divider">
+                    <h2 class="section-title"><i class="bi bi-envelope"></i> Email Setup Guide</h2>
+                    
+                    <div class="alert alert-info">
+                        Your portfolio includes a contact form that sends emails using <strong>Resend</strong>, a modern email API. The free tier provides <strong>3,000 emails/month</strong> — perfect for a portfolio!
+                    </div>
+
+                    <!-- Quick Setup -->
+                    <h3 id="email-quick-setup" class="subsection-title">Quick Setup (3 Minutes)</h3>
+                    
+                    <h4>Step 1: Get Your API Key</h4>
+                    <ol>
+                        <li>Visit <a href="https://resend.com" target="_blank">resend.com</a> and create a free account</li>
+                        <li>Go to <strong>API Keys</strong> in your dashboard</li>
+                        <li>Click <strong>Create API Key</strong> and copy the key (starts with <code>re_</code>)</li>
+                    </ol>
+
+                    <h4>Step 2: Configure Email Settings</h4>
+                    <p>Open <code>src/config/email.ts</code> and update:</p>
+                    <pre><code>export const emailConfig = {
+  // Paste your Resend API key here
+  RESEND_API_KEY: "re_your_actual_api_key_here",
+
+  // Sender email (keep as-is for testing)
+  EMAIL_FROM: "Portfolio Contact <onboarding@resend.dev>",
+
+  // YOUR email - where you'll receive messages
+  EMAIL_TO: "your-email@example.com",
+};</code></pre>
+
+                    <h4>Step 3: Test It</h4>
+                    <ol>
+                        <li>Start dev server: <code>npm run dev</code></li>
+                        <li>Go to the Contact section</li>
+                        <li>Fill out and submit the form</li>
+                        <li>Check your inbox!</li>
+                    </ol>
+
+                    <!-- Email Configuration -->
+                    <h3 id="email-config" class="subsection-title">Detailed Configuration</h3>
+                    
+                    <h4>Free Tier Limitations</h4>
+                    <p>When using <code>onboarding@resend.dev</code> as the sender:</p>
+                    <ul>
+                        <li>✅ You can send to your Resend account email only</li>
+                        <li>❌ Cannot send to other email addresses</li>
+                        <li>✅ 3,000 emails/month free</li>
+                    </ul>
+
+                    <h4>Sending to Any Email (Optional)</h4>
+                    <p>To send emails to any address:</p>
+                    <ol>
+                        <li>Go to <a href="https://resend.com/domains" target="_blank">resend.com/domains</a></li>
+                        <li>Click <strong>Add Domain</strong> and enter your domain</li>
+                        <li>Add the DNS records provided by Resend</li>
+                        <li>Wait for verification (usually 5-10 minutes)</li>
+                        <li>Update configuration:
+                            <pre><code>EMAIL_FROM: "Your Name <contact@yourwebsite.com>",
+EMAIL_TO: "any-email@example.com",</code></pre>
+                        </li>
+                    </ol>
+
+                    <h4>Troubleshooting</h4>
+                    <div class="alert alert-warning">
+                        <strong>"Failed to send message" Error:</strong>
+                        <ul class="mb-0">
+                            <li>Check console for detailed error messages</li>
+                            <li>Verify API key is correct</li>
+                            <li>Ensure EMAIL_TO matches your Resend account email (for free tier)</li>
+                            <li>Check Resend dashboard for API usage</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- ========================================
+                     DEPLOYMENT GUIDE
+                ======================================== -->
+                <section id="deployment" class="section-divider">
+                    <h2 class="section-title"><i class="bi bi-rocket"></i> Deployment Guide</h2>
+                    
+                    <!-- Pre-Deployment Checklist -->
+                    <h3 class="subsection-title">Pre-Deployment Checklist</h3>
+                    <div class="alert alert-warning">
+                        <strong>Before deploying, complete these steps:</strong>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>✅ Content Check</h5>
+                            <ul>
+                                <li>All personal information updated</li>
+                                <li>Resume PDF added to <code>public/</code></li>
+                                <li>All images loading correctly</li>
+                                <li>Contact information accurate</li>
+                                <li>Social media links correct</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>✅ Technical Check</h5>
+                            <ul>
+                                <li>Run <code>npm run build</code> successfully</li>
+                                <li>No syntax errors in <code>content.json</code></li>
+                                <li>All image paths correct</li>
+                                <li>Test on mobile view</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Vercel Deployment -->
+                    <h3 id="deploy-vercel" class="subsection-title">Vercel (Recommended)</h3>
+                    
+                    <p><a href="https://vercel.com" target="_blank">Vercel</a> is the recommended platform for Next.js projects. Free for personal projects with optimal performance.</p>
+                    
+                    <h4>Why Vercel?</h4>
+                    <ul>
+                        <li>✅ Made specifically for Next.js</li>
+                        <li>✅ Generous free plan</li>
+                        <li>✅ Automatic HTTPS/SSL</li>
+                        <li>✅ Global CDN</li>
+                        <li>✅ Auto deploys from Git</li>
+                    </ul>
+
+                    <h4>Method 1: Deploy via GitHub (Recommended)</h4>
+                    
+                    <h5>Step 1: Push to GitHub</h5>
+                    <pre><code># Initialize git (if not already)
+git init
+
+# Add all files
+git add .
+
+# Commit
+git commit -m "Initial commit"
+
+# Add your GitHub repository
+git remote add origin https://github.com/yourusername/your-repo.git
+
+# Push to GitHub
+git push -u origin main</code></pre>
+
+                    <h5>Step 2: Connect to Vercel</h5>
+                    <ol>
+                        <li>Go to <a href="https://vercel.com" target="_blank">vercel.com</a> and sign up/login</li>
+                        <li>Click <strong>"Add New Project"</strong></li>
+                        <li>Import your GitHub repository</li>
+                        <li>Vercel auto-detects Next.js settings</li>
+                        <li>Click <strong>"Deploy"</strong></li>
+                        <li>Wait 1-2 minutes for deployment</li>
+                        <li>Your site is live! 🎉</li>
+                    </ol>
+
+                    <div class="alert alert-success">
+                        Vercel provides a free URL like: <code>your-project.vercel.app</code>
+                    </div>
+
+                    <h4>Method 2: Deploy via CLI</h4>
+                    <pre><code># Install Vercel CLI
+npm install -g vercel
+
+# Login to Vercel
+vercel login
+
+# Deploy (from project root)
+vercel
+
+# For production deployment
+vercel --prod</code></pre>
+
+                    <!-- Netlify Deployment -->
+                    <h3 id="deploy-netlify" class="subsection-title">Netlify</h3>
+                    
+                    <p><a href="https://netlify.com" target="_blank">Netlify</a> is another excellent free option with great features.</p>
+
+                    <h4>Method 1: Git Integration</h4>
+                    <ol>
+                        <li>Push your code to GitHub/GitLab/Bitbucket</li>
+                        <li>Go to <a href="https://app.netlify.com" target="_blank">app.netlify.com</a></li>
+                        <li>Click <strong>"Add new site"</strong> → <strong>"Import an existing project"</strong></li>
+                        <li>Choose your Git provider and select your repository</li>
+                        <li>Configure build settings:
+                            <ul>
+                                <li>Build command: <code>npm run build</code></li>
+                                <li>Publish directory: <code>.next</code></li>
+                            </ul>
+                        </li>
+                        <li>Click <strong>"Deploy site"</strong></li>
+                    </ol>
+
+                    <h4>Install Next.js Plugin</h4>
+                    <p>Add to <code>netlify.toml</code> in your project root:</p>
+                    <pre><code>[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"</code></pre>
+
+                    <p>Then install the plugin:</p>
+                    <pre><code>npm install -D @netlify/plugin-nextjs</code></pre>
+
+                    <!-- cPanel Deployment -->
+                    <h3 id="deploy-cpanel" class="subsection-title">cPanel / Traditional Hosting</h3>
+                    
+                    <p>For shared hosting with cPanel (HostGator, Bluehost, GoDaddy, etc.).</p>
+
+                    <h4>Static Export Method</h4>
+                    
+                    <h5>Step 1: Configure for Static Export</h5>
+                    <p>Edit <code>next.config.js</code>:</p>
+                    <pre><code>/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
+  trailingSlash: true,
+};
+
+module.exports = nextConfig;</code></pre>
+
+                    <h5>Step 2: Build</h5>
+                    <pre><code>npm run build</code></pre>
+                    <p>This creates an <code>out</code> folder with static files.</p>
+
+                    <h5>Step 3: Upload via cPanel</h5>
+                    <ol>
+                        <li>Login to cPanel</li>
+                        <li>Open <strong>File Manager</strong></li>
+                        <li>Navigate to <code>public_html</code></li>
+                        <li>Delete existing files (backup first!)</li>
+                        <li>Upload all contents from the <code>out</code> folder</li>
+                        <li>Your site is live!</li>
+                    </ol>
+
+                    <!-- Custom Domain -->
+                    <h3 class="subsection-title">Custom Domain Setup</h3>
+                    
+                    <h4>On Vercel</h4>
+                    <ol>
+                        <li>Go to your project dashboard</li>
+                        <li>Settings → Domains</li>
+                        <li>Add your domain (e.g., <code>yourname.com</code>)</li>
+                        <li>Update DNS records at your registrar</li>
+                    </ol>
+
+                    <table class="table table-bordered">
+                        <thead class="table-custom">
+                            <tr>
+                                <th>Type</th>
+                                <th>Name</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A</td>
+                                <td>@</td>
+                                <td>76.76.21.21</td>
+                            </tr>
+                            <tr>
+                                <td>CNAME</td>
+                                <td>www</td>
+                                <td>cname.vercel-dns.com</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="alert alert-info">
+                        <strong>DNS Propagation:</strong> After updating DNS, wait up to 48 hours for changes to take effect worldwide (usually 1-4 hours). Both Vercel and Netlify provide free SSL certificates automatically.
+                    </div>
+
+                    <!-- Platform Comparison -->
+                    <h3 class="subsection-title">Platform Comparison</h3>
+                    <table class="table table-bordered">
+                        <thead class="table-custom">
+                            <tr>
+                                <th>Feature</th>
+                                <th>Vercel</th>
+                                <th>Netlify</th>
+                                <th>cPanel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ease of setup</strong></td>
+                                <td>⭐⭐⭐⭐⭐</td>
+                                <td>⭐⭐⭐⭐⭐</td>
+                                <td>⭐⭐⭐</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Next.js support</strong></td>
+                                <td>⭐⭐⭐⭐⭐</td>
+                                <td>⭐⭐⭐⭐</td>
+                                <td>⭐⭐</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Free tier</strong></td>
+                                <td>✅ Generous</td>
+                                <td>✅ Generous</td>
+                                <td>❌ Paid</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Auto deploys</strong></td>
+                                <td>✅ Git push</td>
+                                <td>✅ Git push</td>
+                                <td>❌ Manual</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best for</strong></td>
+                                <td>Next.js apps</td>
+                                <td>Static sites</td>
+                                <td>Existing hosting</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Post-Deployment -->
+                    <h3 class="subsection-title">Post-Deployment Checklist</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>✅ Test Everything</h5>
+                            <ul>
+                                <li>All pages load correctly</li>
+                                <li>Images display properly</li>
+                                <li>Resume download works</li>
+                                <li>Mobile view looks good</li>
+                                <li>Contact info is correct</li>
+                                <li>All links work</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>✅ Optimize & Share</h5>
+                            <ul>
+                                <li>Submit to <a href="https://search.google.com/search-console" target="_blank">Google Search Console</a></li>
+                                <li>Test performance at <a href="https://pagespeed.web.dev/" target="_blank">PageSpeed Insights</a></li>
+                                <li>Add website to LinkedIn</li>
+                                <li>Update GitHub profile</li>
+                                <li>Add to resume</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Reference -->
+                <section class="section-divider">
+                    <h2 class="section-title"><i class="bi bi-bookmark"></i> Quick Reference</h2>
+                    
+                    <h3 class="subsection-title">Important Files</h3>
+                    <table class="table table-bordered">
+                        <thead class="table-custom">
+                            <tr>
+                                <th>Task</th>
+                                <th>File to Edit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Change personal content</td>
+                                <td><code>src/data/content.json</code></td>
+                            </tr>
+                            <tr>
+                                <td>Change button labels</td>
+                                <td><code>src/data/ui-labels.json</code></td>
+                            </tr>
+                            <tr>
+                                <td>Change colors</td>
+                                <td><code>src/app/globals.css</code></td>
+                            </tr>
+                            <tr>
+                                <td>Replace resume</td>
+                                <td><code>public/resume.pdf</code></td>
+                            </tr>
+                            <tr>
+                                <td>Add images</td>
+                                <td><code>public/images/</code> folder</td>
+                            </tr>
+                            <tr>
+                                <td>Email configuration</td>
+                                <td><code>src/config/email.ts</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="subsection-title">Common Commands</h3>
+                    <pre><code># Local development
+npm run dev
+
+# Production build (required before deploy)
+npm run build
+
+# Test production locally
+npm run start
+
+# Deploy to Vercel
+vercel --prod
+
+# Deploy to Netlify
+netlify deploy --prod</code></pre>
+
+                    <h3 class="subsection-title">Project Structure</h3>
+                    <pre><code>nextjs-tailwind-portfolio-saas/
+├── 📁 src/
+│   ├── 📁 data/            ⭐ Edit your content here
+│   │   ├── content.json    ⭐ Your personal content
+│   │   └── ui-labels.json
+│   ├── 📁 config/
+│   │   └── email.ts        ⭐ Email configuration
+│   └── 📁 app/
+│       └── globals.css     ⭐ Theme colors
+│
+├── 📁 public/
+│   ├── resume.pdf          ⭐ Your resume
+│   └── 📁 images/          ⭐ Your images
+│
+├── package.json
+└── next.config.js</code></pre>
+                </section>
+
+                <!-- Support -->
+                <section class="mb-5">
+                    <div class="card border-warning">
+                        <div class="card-header bg-warning text-dark">
+                            <h4 class="mb-0"><i class="bi bi-question-circle"></i> Need Help?</h4>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>If you encounter issues:</strong></p>
+                            <ol>
+                                <li>Review the relevant section in this documentation</li>
+                                <li>Check inline comments in <code>content.json</code></li>
+                                <li>Verify Node.js version meets requirements (18.0+)</li>
+                                <li>Try the troubleshooting steps for your specific issue</li>
+                                <li>Check browser console for error messages</li>
+                            </ol>
+                            
+                            <h5 class="mt-4">Time Estimates</h5>
+                            <table class="table table-sm">
+                                <tr>
+                                    <td><strong>Quick Setup</strong></td>
+                                    <td>10-15 minutes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Essential Complete</strong></td>
+                                    <td>30-45 minutes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Full Customization</strong></td>
+                                    <td>1-2 hours</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================
+                     CREDITS & SUPPORT
+                ======================================== -->
+                <section id="credits-support" class="section-divider">
+                    <h2 class="section-title"><i class="bi bi-heart-fill"></i> Credits & Support</h2>
+                    
+                    <!-- Built With -->
+                    <h3 id="built-with" class="subsection-title">Built With</h3>
+                    <p>This portfolio template is built with the latest and greatest web technologies:</p>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="bi bi-box-seam"></i> Core Technologies</h5>
+                                    <ul class="mb-0">
+                                        <li><strong>Next.js 15</strong> - React framework with App Router</li>
+                                        <li><strong>React 19</strong> - UI library with latest features</li>
+                                        <li><strong>TypeScript 5.7</strong> - Type-safe development</li>
+                                        <li><strong>Tailwind CSS 3.4</strong> - Utility-first CSS framework</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="bi bi-stars"></i> Key Libraries</h5>
+                                    <ul class="mb-0">
+                                        <li><strong>Framer Motion 11</strong> - Smooth animations</li>
+                                        <li><strong>Lenis</strong> - Butter-smooth scrolling</li>
+                                        <li><strong>React Icons</strong> - Comprehensive icon library</li>
+                                        <li><strong>Next Themes</strong> - Dark/light mode support</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h5 class="alert-heading"><i class="bi bi-info-circle"></i> Open Source Credits</h5>
+                        <p class="mb-0">Special thanks to all the open-source maintainers and contributors of the libraries used in this project. Your work makes projects like this possible!</p>
+                    </div>
+
+                    <!-- Support & Help -->
+                    <h3 id="support-help" class="subsection-title mt-4">Get Support</h3>
+                    
+                    <div class="card border-success mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="bi bi-question-circle"></i> Need Help?</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Before reaching out for support:</strong></p>
+                            <ol>
+                                <li><strong>Check Documentation</strong> - Review all documentation files thoroughly</li>
+                                <li><strong>Read Comments</strong> - Check inline comments in <code>content.json</code> and other config files</li>
+                                <li><strong>Console Errors</strong> - Check browser console and terminal for error messages</li>
+                                <li><strong>Version Check</strong> - Ensure Node.js 18.0+ is installed</li>
+                                <li><strong>Dependencies</strong> - Try running <code>npm install</code> again</li>
+                            </ol>
+
+                            <h5 class="mt-4">Support Channels</h5>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-file-text fs-3 text-primary me-2"></i>
+                                        <div>
+                                            <strong>Documentation</strong><br>
+                                            <small>Comprehensive guides included</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-code-square fs-3 text-warning me-2"></i>
+                                        <div>
+                                            <strong>Code Comments</strong><br>
+                                            <small>Helpful hints throughout</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-github fs-3 text-dark me-2"></i>
+                                        <div>
+                                            <strong>Community</strong><br>
+                                            <small>Resources and examples</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-warning mt-3 mb-0">
+                                <strong><i class="bi bi-clock-history"></i> Response Time:</strong> Most documentation-related questions can be resolved by reviewing the guides. For technical issues, please provide detailed error messages and steps to reproduce.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Common Questions -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-chat-dots"></i> Common Questions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="accordion" id="faqAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                            How do I update my content?
+                                        </button>
+                                    </h2>
+                                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Edit <code>src/data/content.json</code> - all your content is there. See the Customization Guide for details.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                            Can I use this for commercial projects?
+                                        </button>
+                                    </h2>
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Yes! Your purchase includes a commercial license. See the License section below for details.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                            How do I deploy my portfolio?
+                                        </button>
+                                    </h2>
+                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            See the Deployment Guide above for step-by-step instructions for Vercel, Netlify, and cPanel.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                            Do I get free updates?
+                                        </button>
+                                    </h2>
+                                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Yes! You'll receive updates and improvements as per your purchase agreement.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- License Information -->
+                    <h3 id="license-info" class="subsection-title mt-4">License Information</h3>
+                    <div class="card border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-shield-check"></i> Your License</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Your purchase includes a <strong>Single Commercial License</strong> with the following permissions:</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-success"><i class="bi bi-check-circle"></i> You Can:</h6>
+                                    <ul>
+                                        <li>Use for personal portfolio websites</li>
+                                        <li>Use for client projects (freelance)</li>
+                                        <li>Modify and customize the code</li>
+                                        <li>Create derivative works</li>
+                                        <li>Use for commercial purposes</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-danger"><i class="bi bi-x-circle"></i> You Cannot:</h6>
+                                    <ul>
+                                        <li>Redistribute or resell the template</li>
+                                        <li>Create competing template products</li>
+                                        <li>Share your purchase with others</li>
+                                        <li>Claim original authorship</li>
+                                        <li>Sub-license to third parties</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info mb-0 mt-3">
+                                <strong><i class="bi bi-info-circle"></i> Note:</strong> This template uses open-source libraries (React, Next.js, Tailwind, etc.) which maintain their own licenses. The template code and structure are covered by your purchase license.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thank You -->
+                    <div class="alert alert-success mt-4 text-center">
+                        <h4 class="alert-heading"><i class="bi bi-heart-fill"></i> Thank You!</h4>
+                        <p class="mb-0">Thank you for choosing KinetiKit - Personal Portfolio! We hope this template helps you create an amazing online presence. If you enjoy using it, please consider leaving a review! 🙏</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <p class="mb-2"><strong>KinetiKit - Personal Portfolio Template v2.0</strong></p>
+            <p class="mb-0">Built with Next.js 15, React 19, TypeScript 5.7, and Tailwind CSS 3.4</p>
+            <p class="small mt-2 opacity-75">Thank you for your purchase! 🙏</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link, .toc-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
